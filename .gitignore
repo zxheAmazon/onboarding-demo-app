@@ -1,0 +1,9 @@
+*.tfstate
+*.tfstate.*
+.terraform/
+tfplan
+plan.json
+check-result.md
+decision.json
+fix-summary.md
+fix-title.txt
