@@ -1,0 +1,24 @@
+name: predeploy-check
+on:
+  pull_request:
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+jobs:
+  predeploy-check:
+    name: predeploy-check (terraform)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pull request head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Pre-deployment check
+        uses: zxheAmazon/predeploy-check-poc/.github/actions/predeploy-check@main
+        with:
+          flavor: terraform
+          path: deploy/storage
+          aws-role-arn: arn:aws:iam::654654406580:role/c2c-gh/c2c-gh-29c611cbe4e9dcc0f05f99f0
+          check-api-url: https://5jpuk1bz11.execute-api.us-east-1.amazonaws.com/poc
