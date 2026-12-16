@@ -15,8 +15,11 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+          # Both commits of the pull request, so the check can tell which lines this change touched.
+          fetch-depth: 0
       - name: Pre-deployment check
-        uses: zxheAmazon/predeploy-check-poc/.github/actions/predeploy-check@targets-and-local-check
+        # Verification only: the client of this branch, copied into .c2c-client, in place of the published action.
+        uses: ./.c2c-client/.github/actions/predeploy-check
         with:
           flavor: terraform
           path: deploy/storage

@@ -16,6 +16,10 @@ provider "aws" {
 # Bucket for the report exports of the sample application.
 resource "aws_s3_bucket" "report_exports" {
   bucket_prefix = "report-exports-"
+
+  tags = {
+    purpose = "report-exports"
+  }
 }
 
 resource "aws_s3_bucket_public_access_block" "report_exports" {
