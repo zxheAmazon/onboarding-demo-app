@@ -14,6 +14,7 @@ provider "aws" {
 }
 
 # Bucket for the report exports of the sample application.
+# demo change
 resource "aws_s3_bucket" "report_exports" {
   bucket_prefix = "report-exports-"
 }
