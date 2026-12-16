@@ -25,3 +25,23 @@ jobs:
           aws-role-name: c2c-gh/c2c-gh-29c611cbe4e9dcc0f05f99f0
           default-account: "654654406580"
           aws-region: us-east-1
+
+  predeploy-check-cloudformation:
+    name: predeploy-check (cloudformation)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pull request head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          # Both commits of the pull request, so the check can tell which lines this change touched.
+          fetch-depth: 0
+      - name: Pre-deployment check
+        uses: zxheAmazon/predeploy-check-poc/.github/actions/predeploy-check@locations
+        with:
+          flavor: cloudformation
+          path: deploy/platform/template.yaml
+          aws-role-name: c2c-gh/c2c-gh-29c611cbe4e9dcc0f05f99f0
+          default-account: "654654406580"
+          aws-region: us-east-1

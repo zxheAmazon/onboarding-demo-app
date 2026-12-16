@@ -21,8 +21,34 @@ resource "aws_s3_bucket" "report_exports" {
 resource "aws_s3_bucket_public_access_block" "report_exports" {
   bucket = aws_s3_bucket.report_exports.id
 
-  block_public_acls       = false
-  block_public_policy     = false
-  ignore_public_acls      = false
-  restrict_public_buckets = false
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+# Access logs of the report exports bucket (Security Hub control S3.9).
+resource "aws_s3_bucket" "access_logs" {
+  bucket_prefix = "report-exports-logs-"
+}
+
+resource "aws_s3_bucket_public_access_block" "access_logs" {
+  bucket = aws_s3_bucket.access_logs.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_logging" "report_exports" {
+  bucket        = aws_s3_bucket.report_exports.id
+  target_bucket = aws_s3_bucket.access_logs.id
+  target_prefix = "report-exports/"
+}
+
+resource "aws_s3_bucket_logging" "access_logs" {
+  bucket        = aws_s3_bucket.access_logs.id
+  target_bucket = aws_s3_bucket.access_logs.id
+  target_prefix = "self/"
 }
