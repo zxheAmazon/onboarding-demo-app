@@ -16,6 +16,7 @@ provider "aws" {
 # Bucket for the report exports of the sample application.
 resource "aws_s3_bucket" "report_exports" {
   bucket_prefix = "report-exports-"
+  force_destroy = true
 }
 
 resource "aws_s3_bucket_public_access_block" "report_exports" {
