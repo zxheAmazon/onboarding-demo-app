@@ -12,7 +12,7 @@ Parameters:
     Description: Two subnets of the VPC, in different Availability Zones.
 
 Resources:
-  # Amazon EC2: the partner sends its callbacks to port 8081.
+  # Amazon EC2: the partner sends its callbacks over HTTPS.
   PartnerCallbackSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
@@ -21,8 +21,8 @@ Resources:
       SecurityGroupIngress:
         - Description: Partner callback
           IpProtocol: tcp
-          FromPort: 8081
-          ToPort: 8081
+          FromPort: 443
+          ToPort: 443
           CidrIp: 0.0.0.0/0
       Tags:
         - Key: application
@@ -38,6 +38,10 @@ Resources:
       SecurityGroups:
         - !Ref PartnerCallbackSecurityGroup
       LoadBalancerAttributes:
+        - Key: deletion_protection.enabled
+          Value: "true"
+        - Key: routing.http.drop_invalid_header_fields.enabled
+          Value: "true"
         - Key: idle_timeout.timeout_seconds
           Value: "60"
       Tags:
@@ -57,3 +61,6 @@ Resources:
           Unit: l/min
           Type:
             TypeName: Measurement
+      Tags:
+        - Key: application
+          Value: onboarding-demo
